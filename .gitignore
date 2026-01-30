@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+pip-wheel-metadata/
+*.egg-info/
+dist/
+build/
+/.mypy_cache/
+/.pytest_cache/
+/.ruff_cache/
+.DS_Store

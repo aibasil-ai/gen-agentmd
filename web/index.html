@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AGENTS.md 生成器</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="hero">
+        <div class="hero-content">
+          <p class="eyebrow">OpenAI Responses API</p>
+          <h1>AGENTS.md 生成器</h1>
+          <p class="subtitle">用一句提示，產出可直接放入專案的 AGENTS.md。</p>
+        </div>
+        <div class="hero-orb" aria-hidden="true"></div>
+      </header>
+
+      <main class="grid">
+        <section class="panel reveal" style="--delay: 0ms">
+          <h2>提示內容</h2>
+          <form id="agentForm" class="form">
+            <label>
+              <span>專案描述</span>
+              <textarea
+                id="prompt"
+                name="prompt"
+                rows="8"
+                placeholder="例：Python CLI 工具，pytest/black/mypy，風格簡潔。"
+                required
+              ></textarea>
+            </label>
+
+            <div class="row">
+              <label>
+                <span>供應商</span>
+                <select id="provider" name="provider">
+                  <option value="openai" selected>OpenAI</option>
+                  <option value="gemini">Gemini</option>
+                </select>
+              </label>
+              <label>
+                <span>模型（可選）</span>
+                <input id="model" name="model" type="text" placeholder="gpt-4o" />
+              </label>
+              <label>
+                <span>輸出檔名</span>
+                <input
+                  id="output"
+                  name="output"
+                  type="text"
+                  value="AGENTS.md"
+                />
+              </label>
+            </div>
+
+            <label>
+              <span>API 金鑰（可選）</span>
+              <input
+                id="apiKey"
+                name="apiKey"
+                type="password"
+                placeholder="OpenAI: sk-... / Gemini: AIza..."
+                autocomplete="off"
+              />
+              <small class="note">
+                依供應商使用對應金鑰，留空則使用伺服器端環境變數（不會儲存）。
+              </small>
+            </label>
+
+            <div class="row toggles">
+              <label class="toggle">
+                <input id="writeFile" name="writeFile" type="checkbox" checked />
+                <span>寫入專案目錄</span>
+              </label>
+              <label class="toggle">
+                <input id="force" name="force" type="checkbox" />
+                <span>若已存在則覆寫</span>
+              </label>
+            </div>
+
+            <button id="generateBtn" class="primary" type="submit">
+              產生 AGENTS.md
+            </button>
+            <p class="hint">
+              OpenAI 需 <code>OPENAI_API_KEY</code>，Gemini 需 <code>GEMINI_API_KEY</code>。
+            </p>
+          </form>
+        </section>
+
+        <section class="panel output reveal" style="--delay: 120ms">
+          <div class="output-header">
+            <h2>預覽</h2>
+            <div class="actions">
+              <button id="copyBtn" type="button">複製</button>
+              <button id="downloadBtn" type="button">下載</button>
+            </div>
+          </div>
+          <pre id="outputPreview" class="preview">尚未產生內容。</pre>
+          <p id="status" class="status"></p>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
