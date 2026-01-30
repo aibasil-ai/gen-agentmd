@@ -273,6 +273,9 @@ http://127.0.0.1:8787
 - Web UI 透過 HTTP 傳送 API key，建議僅在本機使用。
 - 若需對外提供服務，請搭配 HTTPS 或反向代理並加上存取控制。
 
+## 授權
+本專案採用 MIT License。
+
 ## 驗證
 ```bash
 .venv/bin/python -m py_compile agents_generator.py generate_agents.py web_server.py
